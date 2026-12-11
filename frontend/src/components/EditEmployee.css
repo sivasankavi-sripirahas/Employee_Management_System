@@ -1,0 +1,312 @@
+
+/* ================================
+   Edit Employee Modal Overlay
+================================ */
+
+.employee-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(25, 35, 30, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* Modal Animation */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================================
+   Edit Employee Modal
+================================ */
+
+.employee-modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Scrollbar */
+
+.employee-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.employee-modal::-webkit-scrollbar-thumb {
+  background: #cbd7c5;
+  border-radius: 10px;
+}
+
+.employee-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================================
+   Modal Header
+================================ */
+
+
+/* Modal Header - Center Alignment */
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.modal-header h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #28352d;
+  margin: 0 0 7px;
+  text-align: center;
+}
+
+.modal-header p {
+  font-size: 13px;
+  color: #8a948d;
+  margin: 0;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+
+
+/* ================================
+   Employee Form Grid
+================================ */
+
+.employee-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #48544b;
+}
+
+/* Input and Select */
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid #e1e7df;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #354139;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group input::placeholder {
+  color: #aab2ac;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #b8c9b1;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #88a77d;
+  box-shadow: 0 0 0 3px rgba(136, 167, 125, 0.13);
+}
+
+/* Read Only Employee ID */
+
+.form-group input:read-only {
+  background: #f5f7f3;
+  color: #758075;
+  cursor: not-allowed;
+}
+
+/* ================================
+   Error Message
+================================ */
+
+.employee-form-error {
+  margin-top: 18px;
+  padding: 11px 14px;
+  border-radius: 7px;
+  background: #fff1f0;
+  color: #d64c45;
+  font-size: 13px;
+  border: 1px solid #f8d7d4;
+}
+
+/* ================================
+   Form Action Buttons
+================================ */
+
+.employee-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #edf0eb;
+}
+
+.cancel-button,
+.save-employee-button {
+  min-width: 125px;
+  height: 43px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Cancel Button */
+
+.cancel-button {
+  border: 1px solid #e0e5df;
+  background: #ffffff;
+  color: #68736b;
+}
+
+.cancel-button:hover {
+  background: #f5f7f4;
+  border-color: #cbd5c8;
+}
+
+/* Save Button */
+
+.save-employee-button {
+  border: 1px solid #91a95f;
+  background: #a5b76b;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(145, 169, 95, 0.16);
+}
+
+.save-employee-button:hover {
+  background: #8fa455;
+  border-color: #8fa455;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(145, 169, 95, 0.22);
+}
+
+.save-employee-button:active {
+  transform: translateY(0);
+}
+
+.save-employee-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ================================
+   Responsive Design
+================================ */
+
+@media (max-width: 600px) {
+  .employee-modal-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .employee-modal {
+    padding: 22px 18px;
+    max-height: 92vh;
+    border-radius: 12px;
+  }
+
+  .modal-header {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+  }
+
+  .modal-header h2 {
+    font-size: 20px;
+  }
+
+  .employee-form-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .employee-form-actions {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .cancel-button,
+  .save-employee-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .employee-modal {
+    padding: 18px 14px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+}

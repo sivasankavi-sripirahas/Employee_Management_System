@@ -1,0 +1,254 @@
+
+/* Modal Overlay */
+.employee-modal-overlay,
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 25, 35, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+/* Employee Modal */
+.employee-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 850px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eceef1;
+}
+
+.modal-header > div {
+  text-align: center;
+}
+
+.modal-header h2 {
+  font-size: 23px;
+  color: #252b35;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+}
+
+.modal-header p {
+  font-size: 13px;
+  color: #858b96;
+  margin-top: 7px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* Close Button */
+.close-modal {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: none;
+  background: #f2f3f5;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 23px;
+  color: #555d68;
+  cursor: pointer;
+}
+
+.close-modal:hover {
+  background: #e7e9ed;
+}
+
+/* Form Section */
+.form-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333b46;
+  margin: 22px 0 16px;
+}
+
+/* Form Grid */
+.employee-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #505866;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #dfe2e7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #303743;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #879747;
+  box-shadow: 0 0 0 3px rgba(135, 151, 71, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a6abb3;
+}
+
+/* Full Width Field */
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* File Input */
+.form-group input[type="file"] {
+  height: auto;
+  padding: 10px;
+  background: #fafbf8;
+  cursor: pointer;
+}
+
+/* Profile Photo Preview */
+.employee-photo-preview {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #879747;
+  margin-top: 8px;
+}
+
+/* Error Message */
+.employee-form-error {
+  margin-top: 18px;
+  color: #d94c4c;
+  font-size: 13px;
+}
+
+/* Form Actions */
+.employee-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #eceef1;
+}
+
+/* Cancel and Save Buttons */
+.cancel-button,
+.save-employee-button {
+  padding: 11px 22px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.25s ease;
+}
+
+/* Cancel Button */
+.cancel-button {
+  background: #45586D;
+  color: #ffffff;
+}
+
+.cancel-button:hover {
+  background: #35485C;
+}
+
+/* Save Employee Button */
+.save-employee-button {
+  background: #45586D;
+  color: #ffffff;
+}
+
+.save-employee-button:hover {
+  background: #35485C;
+}
+
+/* Save Employee Button */
+/* Save Employee Button - Dark Blue */
+.employee-form-actions .save-employee-button {
+  background-color: #45586D !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  padding: 11px 22px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.employee-form-actions .save-employee-button:hover {
+  background-color: #35485C !important;
+  color: #FFFFFF !important;
+}
+
+.employee-form-actions .save-employee-button:disabled {
+  background-color: #45586D !important;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Responsive Design */
+@media (max-width: 600px) {
+  .employee-modal {
+    padding: 20px;
+  }
+
+  .employee-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+  .modal-header h2 {
+    font-size: 20px;
+  }
+}
