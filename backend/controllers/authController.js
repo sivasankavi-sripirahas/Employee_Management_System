@@ -15,6 +15,17 @@ export const registerUser = async (req, res) => {
       });
     }
 
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid input data",
+      });
+    }
+
     if (password.length < 6) {
       return res.status(400).json({
         success: false,
@@ -22,8 +33,10 @@ export const registerUser = async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
+
     const existingUser = await User.findOne({
-      email: email.toLowerCase().trim(),
+      email: normalizedEmail,
     });
 
     if (existingUser) {
@@ -36,12 +49,12 @@ export const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-    name: name.trim(),
-    email: email.toLowerCase().trim(),
-    password: hashedPassword,
+      name: name.trim(),
+      email: normalizedEmail,
+      password: hashedPassword,
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "User registered successfully",
       user: {
@@ -52,9 +65,11 @@ export const registerUser = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Register Error:", error.message);
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Registration failed",
     });
   }
 };
@@ -71,9 +86,24 @@ export const loginUser = async (req, res) => {
       });
     }
 
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid login details",
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
     const user = await User.findOne({
-      email: email.toLowerCase().trim(),
+      email: normalizedEmail,
     });
+
+    // Diagnostic message
+    console.log("Login user found:", !!user);
 
     if (!user) {
       return res.status(401).json({
@@ -87,10 +117,22 @@ export const loginUser = async (req, res) => {
       user.password
     );
 
+    // Diagnostic message
+    console.log("Password matches:", isPasswordMatch);
+
     if (!isPasswordMatch) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password",
+      });
+    }
+
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET is missing");
+
+      return res.status(500).json({
+        success: false,
+        message: "Server configuration error",
       });
     }
 
@@ -105,7 +147,7 @@ export const loginUser = async (req, res) => {
       }
     );
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "Login successful",
       token,
@@ -117,9 +159,11 @@ export const loginUser = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Login Error:", error.message);
+
+    return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Login failed due to a server error",
     });
   }
 };
