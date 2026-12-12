@@ -148,4 +148,7 @@ Frontend URL: `http://localhost:5173`
 
 This project was developed for educational and internship purposes.
 
+### Demo Admin Login
 
+Email: admin@gmail.com
+Password: Provided privately for evaluation.
